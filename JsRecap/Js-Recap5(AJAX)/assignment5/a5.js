@@ -42,21 +42,31 @@ async function showRestaurant(restaurant) {
       baseUrl + '/restaurants/daily/' + restaurant._id + '/en'
     );
 
-    let menuHtml = '<ul>';
+    let menuHtml = '';
 
-    for (const food of menu.courses) {
-      menuHtml += `<li>${food.name} - ${food.price || 'No price'}</li>`;
+    if (menu.courses.length > 0) {
+      menuHtml = '<ul>';
+
+      for (const food of menu.courses) {
+        menuHtml += `
+          <li>${food.name} - ${food.price || 'No price'}</li>
+        `;
+      }
+
+      menuHtml += '</ul>';
+    } else {
+      menuHtml = '<p>No menu available today.</p>';
     }
-
-    menuHtml += '</ul>';
 
     modal.innerHTML = `
       <h2>${restaurant.name}</h2>
+
       <p>${restaurant.address}</p>
       <p>${restaurant.city}</p>
       <p>${restaurant.company}</p>
 
       <h3>Today's Menu</h3>
+
       ${menuHtml}
 
       <button>Close</button>
@@ -69,6 +79,18 @@ async function showRestaurant(restaurant) {
     });
   } catch (error) {
     console.log(error.message);
+
+    modal.innerHTML = `
+      <h2>${restaurant.name}</h2>
+      <p>Could not load today's menu.</p>
+      <button>Close</button>
+    `;
+
+    modal.showModal();
+
+    modal.querySelector('button').addEventListener('click', function () {
+      modal.close();
+    });
   }
 }
 
