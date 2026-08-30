@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Restaurant Filter</title>
+
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="./main.js"></script>
+  </head>
+
+  <body>
+    <h1>Restaurants</h1>
+
+    <div class="buttons">
+      <button id="filter-all">All</button>
+      <button id="filter-sodexo">Sodexo</button>
+      <button id="filter-compass">Compass Group</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Company</th>
+        </tr>
+      </thead>
+
+      <tbody></tbody>
+    </table>
+
+    <dialog>
+      <div id="modal-content"></div>
+      <button id="close-modal">Close</button>
+    </dialog>
+  </body>
+</html>
