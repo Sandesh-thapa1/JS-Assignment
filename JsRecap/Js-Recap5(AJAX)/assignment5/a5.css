@@ -1,0 +1,41 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 30px;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 700px;
+}
+
+th,
+td {
+  border: 1px solid #999;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background-color: lightgray;
+}
+
+tr:hover {
+  background-color: #eeeeee;
+  cursor: pointer;
+}
+
+dialog {
+  width: 450px;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+button {
+  padding: 8px 15px;
+  margin-top: 10px;
+  cursor: pointer;
+}
