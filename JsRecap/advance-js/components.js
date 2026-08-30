@@ -1,46 +1,27 @@
-const restaurantRow = (restaurant) => {
+export const restaurantRow = (restaurant) => {
   const {name, company} = restaurant;
-
-  const row = document.createElement('tr');
-
-  row.innerHTML = `
-    <td>${name}</td>
-    <td>${company}</td>
-  `;
-
-  return row;
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${name}</td><td>${company}</td>`;
+  return tr;
 };
 
-const restaurantModal = (restaurant, menu) => {
+export const restaurantModal = (restaurant, menu) => {
   const {name, address, postalCode, city, phone, company} = restaurant;
   const {courses} = menu;
 
-  let menuHtml = '<ul>';
-
-  courses.forEach((food) => {
-    menuHtml += `
-      <li>
-        ${food.name} - ${food.price ? food.price : 'No price'}
-      </li>
-    `;
-  });
-
-  menuHtml += '</ul>';
+  const menuItems = courses
+    .map((course) => {
+      const {name: courseName, price, diets} = course;
+      return `<li>${courseName}, ${price ? price : '?€'}. ${diets ? diets : 'No diets listed'}</li>`;
+    })
+    .join('');
 
   return `
     <h2>${name}</h2>
-
     <p>${address}</p>
-    <p>${postalCode} ${city}</p>
-    <p>${phone}</p>
+    <p>${postalCode}, ${city}</p>
+    <p>${phone ? phone : 'No phone available'}</p>
     <p>${company}</p>
-
-    <h3>Today's Menu</h3>
-
-    ${menuHtml}
-
-    <button id="close-btn">Close</button>
+    <ul>${menuItems}</ul>
   `;
 };
-
-export {restaurantRow, restaurantModal};

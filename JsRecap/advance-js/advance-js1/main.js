@@ -8,10 +8,11 @@ const modal = document.querySelector('#restaurant-modal');
 const showRestaurant = async (restaurant) => {
   try {
     const menu = await fetchData(
-      baseUrl + '/restaurants/daily/' + restaurant._id + '/en'
+      `${baseUrl}/restaurants/daily/${restaurant._id}/en`
     );
 
     modal.innerHTML = restaurantModal(restaurant, menu);
+    modal.innerHTML += '<button id="close-btn">Close</button>';
 
     modal.showModal();
 
@@ -20,23 +21,12 @@ const showRestaurant = async (restaurant) => {
     });
   } catch (error) {
     console.log(error.message);
-
-    modal.innerHTML = `
-      <h2>Could not load menu</h2>
-      <button id="close-btn">Close</button>
-    `;
-
-    modal.showModal();
-
-    document.querySelector('#close-btn').addEventListener('click', () => {
-      modal.close();
-    });
   }
 };
 
 const getRestaurants = async () => {
   try {
-    const restaurants = await fetchData(baseUrl + '/restaurants');
+    const restaurants = await fetchData(`${baseUrl}/restaurants`);
 
     restaurants.forEach((restaurant) => {
       const row = restaurantRow(restaurant);

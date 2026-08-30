@@ -1,4 +1,4 @@
-const fetchData = async (url) => {
+export const fetchData = async (url) => {
   const response = await fetch(url);
 
   if (!response.ok) {
@@ -7,5 +7,3 @@ const fetchData = async (url) => {
 
   return await response.json();
 };
-
-export {fetchData};
